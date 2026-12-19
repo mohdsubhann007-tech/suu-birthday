@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe7f0">
+<title>Happy Birthday Suu! 🐼💗</title>
+<style>
+:root{--pink:#ff8fba;--deep:#9d4772;--cream:#fff9f4;--ink:#302733}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(145deg,#fff0f5,#f3f0ff 55%,#fff8e9);overflow-x:hidden}
+main{max-width:760px;margin:auto;padding:22px 16px 60px;text-align:center}
+.card{background:#ffffffd9;border:1px solid #fff;border-radius:28px;padding:26px 20px;margin:18px 0;box-shadow:0 12px 35px #a75c8520}
+h1{font-size:clamp(2.2rem,9vw,4.4rem);line-height:1.05;margin:12px 0;color:var(--deep)}
+h2{color:var(--deep);margin-top:0}
+p{line-height:1.65}
+.panda{font-size:clamp(5rem,22vw,8rem);filter:drop-shadow(0 8px 8px #00000012);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+button{border:0;border-radius:999px;padding:13px 21px;margin:7px;background:var(--pink);color:#40243a;font-weight:750;font-size:1rem;cursor:pointer;box-shadow:0 5px 0 #d76f9b;transition:.15s}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #d76f9b}
+button.secondary{background:#eee5ff;box-shadow:0 5px 0 #c7b3e8}
+.hidden{display:none}
+.letter{background:#fffaf0;border:2px dashed #f3a6bf;border-radius:20px;padding:20px;text-align:left;white-space:pre-line}
+.cake-wrap{font-size:6rem;position:relative;display:inline-block;margin:10px}
+.candle{position:absolute;top:-12px;left:50%;font-size:1.8rem;transform:translateX(-50%);animation:flame .6s infinite alternate}
+@keyframes flame{to{transform:translateX(-50%) scale(1.15);opacity:.7}}
+.gift{font-size:6rem;display:inline-block;transition:.5s}
+.gift.open{transform:rotate(12deg) scale(1.25)}
+footer{font-size:.85rem;color:#8b7180;margin-top:28px}
+.float{position:fixed;pointer-events:none;animation:fall linear forwards;z-index:5}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+.small{font-size:.9rem;color:#795e70}
+</style>
+</head>
+<body>
+<main>
+<section class="card">
+  <div class="panda">🐼</div>
+  <p>✨ A little surprise made with lots of love ✨</p>
+  <h1>Happy Birthday,<br>Samreen!</h1>
+  <h2>My sweetest Suu 💗</h2>
+  <p>Today is all about you! Get ready for smiles, surprises and a whole lot of panda love.</p>
+  <button onclick="startSurprise()">Open your surprise 💝</button>
+  <button class="secondary" id="musicBtn" onclick="toggleMusic()">♫ Play birthday music</button>
+  <p class="small">Tip: turn your phone volume up 🔊</p>
+</section>
+
+<section class="card" id="cakeSection">
+  <h2>First… make a birthday wish! 🎂</h2>
+  <div class="cake-wrap"><span id="candle" class="candle">🕯️</span>🎂</div>
+  <p id="cakeText">Close your eyes, make a wish, and tap the button!</p>
+  <button onclick="cutCake()">Cut the cake! 🔪</button>
+</section>
+
+<section class="card">
+  <h2>A little letter for you 💌</h2>
+  <button onclick="document.getElementById('letter').classList.toggle('hidden')">Open your letter</button>
+  <div id="letter" class="letter hidden">Dear Suu,
+
+Happy Birthday to one of the most special people in my life! 🥹💗
+
+Thank you for all the laughs, silly moments, little memories and the happiness you bring. I hope this new year gives you endless reasons to smile, beautiful surprises, big dreams coming true and all the love your heart can hold.
+
+Never stop being your wonderful self. You deserve the happiest birthday and an amazing year ahead.
+
+With lots of panda hugs,
+Your best friend 🐼💕</div>
+</section>
+
+<section class="card">
+  <h2>One more surprise… 🎁</h2>
+  <div id="gift" class="gift">🎁</div>
+  <p id="giftText">There is a little birthday gift waiting for you.</p>
+  <button onclick="revealGift()">Open your gift ✨</button>
+</section>
+
+<section class="card" id="ending">
+  <div class="panda">🐼💗🐼</div>
+  <h1>Stay amazing, Suu!</h1>
+  <p>May your days be as lovely as your smile and your year be filled with magic. Happy Birthday once again! 🎀</p>
+  <button onclick="celebrate()">More confetti! 🎉</button>
+</section>
+<footer>Made with panda hugs for Samreen • Suu 💗</footer>
+</main>
+<script>
+let audioCtx=null, musicTimer=null, note=0, playing=false;
+const melody=[523.25,523.25,587.33,523.25,698.46,659.25,523.25,523.25,587.33,523.25,783.99,698.46];
+function toggleMusic(){
+  const btn=document.getElementById('musicBtn');
+  if(!playing){
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    playing=true; btn.textContent='♫ Pause birthday music';
+    musicTimer=setInterval(()=>{
+      const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+      osc.type='sine'; osc.frequency.value=melody[note%melody.length];
+      gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+.03);
+      gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.28);
+      osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.3);note++;
+    },330);
+  }else{clearInterval(musicTimer);playing=false;btn.textContent='♫ Play birthday music';}
+}
+function startSurprise(){document.getElementById('cakeSection').scrollIntoView({behavior:'smooth'});confetti(22)}
+function cutCake(){document.getElementById('candle').textContent='💨';document.getElementById('cakeText').textContent='Yay! 🎉 Your wish is on its way. May it come true, Suu!';confetti(45)}
+function revealGift(){document.getElementById('gift').classList.add('open');document.getElementById('gift').textContent='💝';document.getElementById('giftText').textContent='Your gift: a lifetime supply of friendship, laughter and panda hugs! 🐼💗';confetti(55)}
+function confetti(n=25){const items=['💗','✨','🎀','🌸','🎉','🐼'];for(let i=0;i<n;i++){const e=document.createElement('span');e.className='float';e.textContent=items[Math.floor(Math.random()*items.length)];e.style.left=Math.random()*100+'vw';e.style.top='-30px';e.style.fontSize=(16+Math.random()*20)+'px';e.style.animationDuration=(2.5+Math.random()*3)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),6000)}}
+function celebrate(){confetti(70)}
+</script>
+</body>
+</html>
